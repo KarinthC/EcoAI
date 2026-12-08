@@ -2,8 +2,9 @@
 """Nœud « Entrainement » — calcul d'impact via le modèle ACV.
 
 L'impact est dérivé du temps d'entraînement sur un GPU serveur documenté (ACV).
-La charge est imposée côté backend (100% pour l'entraînement), conformément
-aux hypothèses du rapport ADEME.
+La charge est imposée côté backend (100% pour l'entraînement) : hypothèse de
+modélisation du moteur (un entraînement sature la carte), et non un taux
+d'utilisation tiré du rapport ACV ADEME.
 
 Paramètres attendus (envoyés par le front) :
   - server_id : identifiant du serveur (ex: "lig1")

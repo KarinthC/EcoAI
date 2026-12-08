@@ -26,6 +26,31 @@ services:
       - FLASK_APP=app:create_app
     # Pas besoin de rebuild à chaque modification
 
+  footprint-api:
+    # Service autonome : même image que la production, mais le code est monté
+    # pour recharger à chaud. `carbon/` est monté depuis le backend (et non
+    # depuis `footprint-api/`) : le moteur ACV reste celui du backend, sans
+    # copie locale à maintenir.
+    build:
+      context: .                     # racine du dépôt : l'image embarque carbon/
+      dockerfile: footprint-api/Dockerfile
+    ports:
+      - "5001:5000"                  # 5000 est déjà pris par l'api
+    volumes:
+      - ./footprint-api/app:/app/app
+      - ./backend/app/services/carbon:/app/carbon
+    command: flask --app app.main:app run --host=0.0.0.0 --port=5000 --debug
+    environment:
+      - FLASK_APP=app.main:app
+      - FLASK_DEBUG=1
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/api/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - frontend
+
   db:
     image: postgres:15-alpine
     ports:

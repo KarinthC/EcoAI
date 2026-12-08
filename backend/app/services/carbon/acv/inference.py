@@ -2,8 +2,10 @@
 """Nœud « Inférence » — calcul d'impact via le modèle ACV.
 
 L'impact est dérivé du temps d'inférence sur un GPU serveur documenté (ACV).
-La charge est imposée côté backend (33% pour l'inférence), conformément
-aux hypothèses du rapport ADEME.
+La charge est imposée côté backend (33% pour l'inférence) : hypothèse de
+modélisation du moteur (la fabrication embarquée n'est pas pondérée par la
+charge), et non un taux d'utilisation tiré du rapport ACV ADEME, qui l'étudie
+en analyse de sensibilité.
 
 Paramètres attendus (envoyés par le front) :
   - server_id : identifiant du serveur (ex: "lig1")
